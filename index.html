@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#10131b">
+  <meta name="description" content="RENRENGOALS — your personal savings tracker.">
+  <title>RENRENGOALS</title>
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="./" aria-label="RENRENGOALS home">
+        <span class="brand-icon">R</span>
+        <span><strong>RENREN<span class="accent">GOALS</span></strong><small>YOUR SAVINGS SPACE</small></span>
+      </a>
+      <button id="installBtn" class="icon-btn install-btn" hidden aria-label="Install app">＋ Install</button>
+    </header>
+
+    <main>
+      <section class="welcome">
+        <div>
+          <p class="eyebrow">PERSONAL FINANCE</p>
+          <h1>Save with a <span class="accent">purpose.</span></h1>
+          <p class="muted">Small steps today. Bigger goals tomorrow.</p>
+        </div>
+        <div class="date-pill" id="todayLabel">TODAY</div>
+      </section>
+
+      <section class="stats-grid" aria-label="Savings overview">
+        <article class="stat-card main-stat">
+          <div class="stat-head"><span>Total savings</span><span class="stat-icon">₱</span></div>
+          <div class="big-number" id="totalSavings">₱0.00</div>
+          <div class="stat-foot"><span class="dot"></span> Your current saved amount</div>
+        </article>
+        <article class="stat-card">
+          <div class="stat-head"><span>Active goals</span><span class="mini-icon">◎</span></div>
+          <div class="stat-number" id="activeGoals">0</div>
+          <div class="stat-foot">Goals in progress</div>
+        </article>
+        <article class="stat-card">
+          <div class="stat-head"><span>Completed</span><span class="mini-icon">✓</span></div>
+          <div class="stat-number" id="completedGoals">0</div>
+          <div class="stat-foot">Goals achieved</div>
+        </article>
+      </section>
+
+      <section class="section-head">
+        <div><p class="eyebrow">YOUR PLAN</p><h2>Savings goals</h2></div>
+        <button class="primary-btn" id="addGoalBtn">＋ Add goal</button>
+      </section>
+      <section id="goalsList" class="goals-list">
+        <div class="empty-state"><div class="empty-symbol">◎</div><h3>Your goals start here</h3><p>Add your first savings goal and track your progress.</p><button class="primary-btn" id="emptyAddBtn">＋ Create a goal</button></div>
+      </section>
+
+      <section class="section-head activity-head">
+        <div><p class="eyebrow">MONEY MOVEMENT</p><h2>Recent activity</h2></div>
+        <button class="text-btn" id="viewAllBtn">View all</button>
+      </section>
+      <section class="panel activity-panel">
+        <div id="transactionsList"><div class="empty-activity">Your deposits and withdrawals will appear here.</div></div>
+      </section>
+
+      <section class="settings-panel">
+        <div><p class="eyebrow">SAVING HABIT</p><h2>Daily savings target</h2><p class="muted small">Set a daily amount to help build your habit.</p></div>
+        <div class="target-control"><span>₱</span><input id="dailyTarget" type="number" min="0" step="1" inputmode="decimal" placeholder="0"><button id="saveTargetBtn" class="secondary-btn">Save</button></div>
+      </section>
+      <p class="footer-note">RENRENGOALS · Your goals, your pace.</p>
+    </main>
+  </div>
+
+  <dialog id="goalDialog" class="modal">
+    <form id="goalForm" method="dialog">
+      <div class="modal-head"><div><p class="eyebrow">NEW SAVINGS GOAL</p><h2 id="goalDialogTitle">Create a goal</h2></div><button type="button" class="close-btn" data-close="goalDialog">×</button></div>
+      <label>Goal name<input id="goalName" maxlength="48" required placeholder="e.g. New phone"></label>
+      <div class="form-row"><label>Target amount (₱)<input id="goalAmount" type="number" min="1" step="0.01" required inputmode="decimal" placeholder="15000"></label><label>Target date <input id="goalDate" type="date"></label></div>
+      <label>Note (optional)<input id="goalNote" maxlength="100" placeholder="Why are you saving for this?"></label>
+      <div class="modal-actions"><button type="button" class="secondary-btn" data-close="goalDialog">Cancel</button><button class="primary-btn" type="submit">Save goal</button></div>
+    </form>
+  </dialog>
+
+  <dialog id="moneyDialog" class="modal">
+    <form id="moneyForm" method="dialog">
+      <div class="modal-head"><div><p class="eyebrow">UPDATE YOUR SAVINGS</p><h2 id="moneyDialogTitle">Add money</h2></div><button type="button" class="close-btn" data-close="moneyDialog">×</button></div>
+      <p class="muted" id="moneyGoalName"></p>
+      <input type="hidden" id="moneyGoalId">
+      <div class="segmented"><button type="button" class="segment active" data-kind="deposit">＋ Deposit</button><button type="button" class="segment" data-kind="withdrawal">− Withdraw</button></div>
+      <input type="hidden" id="moneyKind" value="deposit">
+      <label>Amount (₱)<input id="moneyAmount" type="number" min="0.01" step="0.01" required inputmode="decimal" placeholder="500"></label>
+      <label>Note (optional)<input id="moneyNote" maxlength="100" placeholder="e.g. Allowance"></label>
+      <div class="modal-actions"><button type="button" class="secondary-btn" data-close="moneyDialog">Cancel</button><button class="primary-btn" type="submit">Save transaction</button></div>
+    </form>
+  </dialog>
+
+  <dialog id="historyDialog" class="modal">
+    <div class="modal-head"><div><p class="eyebrow">FULL RECORD</p><h2>Transaction history</h2></div><button type="button" class="close-btn" data-close="historyDialog">×</button></div>
+    <div id="fullHistory" class="full-history"></div>
+  </dialog>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="./app.js"></script>
+</body>
+</html>

@@ -1,0 +1,6 @@
+{
+  "appId": "com.renrengoals.app",
+  "appName": "RENRENGOALS",
+  "webDir": "www",
+  "bundledWebRuntime": false
+}
